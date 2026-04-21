@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCIVS 無人機研究社</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           1. 變數與基礎重置
+           ========================================= */
+        :root {
+            /* 【修改點】以下顏色代碼控制全站的重點色與背景色 */
+            --primary-blue: #0050b3; 
+            --primary-hover: #003a8c;
+            --tcivs-red: #FF0000; 
+            --bg-light: #fdfdfd;
+            --text-dark: #222222;
+            --text-muted: #666666;
+            --header-bg: #1e1e1e; 
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            --section-padding: 100px 10vw; /* 【修改點】控制各區塊的上下留白 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box !important; 
+            /* 【修改點】全站字體 */
+            font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden; 
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           2. 導覽列 (Header)
+           ========================================= */
+        #main-header {
+            position: fixed;
+            top: 0; left: 0; right: 0; 
+            height: 80px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%; 
+            background-color: var(--header-bg); 
+            z-index: 99999; 
+        }
+
+        .logo { display: flex; align-items: baseline; gap: 12px; }
+        .tcivs-text { font-size: 2rem; font-weight: 900; color: var(--tcivs-red); } /* 【修改點】Logo文字大小與粗細 */
+        .sub-text { font-size: 1rem; color: #fff; }
+
+        .nav-links { display: flex; gap: 35px; } /* 【修改點】選單按鈕間距 */
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: #fff; }
+
+        .menu-toggle { display: none; } 
+
+        /* =========================================
+           3. 首頁 (Home) 
+           ========================================= */
+        #home {
+            height: 100vh;
+            width: 100vw;
+            background-color: #3C3C3C; /* 【修改點】首頁底色 */
+            position: relative; 
+            overflow: hidden;
+            display: flex;
+            align-items: center; /* 讓圖片軌道在電腦版垂直置中 */
+        }
+
+        /* ★ 獨立的大標題層 (絕對定位置中) */
+        .hero-content { 
+            position: absolute; 
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); 
+            z-index: 100; 
+            text-align: center;
+            width: 100%;
+            pointer-events: none; /* 讓滑鼠穿透 */
+            text-shadow: 0 4px 20px rgba(0,0,0,0.9);
+        }
+        /* 【修改點】首頁大標題字體大小：clamp 可隨螢幕縮放 */
+        .hero-content h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; color: #fff; line-height: 1.2; }
+        .hero-content p { font-size: 1.1rem; color: #fff; opacity: 0.9; margin-top: 10px; }
+        .accent-red { color: var(--tcivs-red); }
+
+        /* ★ 獨立的圖片軌道層 */
+        .scroll-track {
+            display: flex; 
+            align-items: center; 
+            gap: 120px; /* 【修改點】跑馬燈圖片間距 */
+            padding: 0 50px;
+            animation: scroll-loop 40s linear infinite; /* 【修改點】40s 控制捲動速度，數字越小越快 */
+            width: max-content;
+        }
+
+        @keyframes scroll-loop {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
+        }
+
+        /* =========================================
+           圖片卡片設定 
+           ========================================= */
+        .scene-card {
+            position: relative; 
+            width: clamp(260px, 35vw, 500px); /* 【修改點】卡片寬度 */
+            aspect-ratio: 3 / 2; /* 【修改點】強制 3:2 完美比例，可更改為你想的比例 */
+            background: #000; 
+            border-radius: 12px; /* 【修改點】卡片圓角 */
+            flex-shrink: 0; 
+            overflow: visible; 
+            box-shadow: var(--card-shadow);
+        }
+
+        /* 電腦版：圖片上下錯開 */
+        .scene-card.odd { transform: translateY(-100px); } /* 【修改點】奇數卡片向上位移量 */
+        .scene-card.even { transform: translateY(180px); }  /* 【修改點】偶數卡片向下位移量 */
+
+        /* 移除細線 */
+        .center-line, .connector { display: none !important; }
+
+        /* 日期標籤 */
+        .card-date-tag {
+            position: absolute;
+            left: 10px;
+            font-size: 15px;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            z-index: 6;
+        }
+        .odd .card-date-tag { bottom: -35px; } 
+        .even .card-date-tag { top: -35px; }
+
+        .card-img { 
+            width: 100%; height: 100%; 
+            object-fit: cover; 
+            border-radius: 12px;
+            opacity: 0.95; /* 【修改點】圖片透明度 */
+        }
+
+        .scene-card::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent 60%); 
+            z-index: 2; border-radius: 12px;
+        }
+
+        .card-content { 
+            position: absolute; bottom: 12px; left: 15px; 
+            z-index: 3; color: #fff; 
+        }
+        .card-time { font-size: 10px; color: #4db8ff; font-family: monospace; }
+        .card-title { font-size: 15px; font-weight: bold; } /* 【修改點】卡片標題字體大小 */
+
+        /* =========================================
+           4. 其他區塊
+           ========================================= */
+        #gear, #team, #gallery { padding: var(--section-padding); text-align: center; }
+        #team { background: #f9f9f9; }
+
+        .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; }
+        .tech-item { background: #fff; padding: 30px; border-radius: 15px; box-shadow: var(--card-shadow); }
+
+        .team-slider {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            max-width: 1200px;
+            margin: 0 auto;  
+            padding: 20px 5vw;
+            scroll-snap-type: x mandatory;
+            scroll-padding: 0 5vw;
+            -ms-overflow-style: none; 
+            scrollbar-width: none;   
+        }
+        .team-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .pilot-card {
+            min-width: 200px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            scroll-snap-align: start;
+        }
+        .pilot-photo { 
+            width: 100%; 
+            aspect-ratio: 1 / 1; 
+            border-radius: 20px; /* 【修改點】選手照片圓角 */
+            object-fit: cover; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+            margin-bottom: 15px; 
+            transition: transform var(--transition), box-shadow var(--transition); 
+        }
+        .pilot-card:hover .pilot-photo {
+            transform: scale(1.05); /* 【修改點】滑鼠經過時照片放大比例 */
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .gallery-item { aspect-ratio: 16/9; background: #000; border-radius: 10px; overflow: hidden; }
+        .gallery-item iframe { width: 100%; height: 100%; border: none; }
+
+        footer { padding: 40px; background: #1e1e1e; color: #777; text-align: center; }
+        .social-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; }
+        .social-links a { color: #fff; text-decoration: none; }
+
+        /* =========================================
+           5. 手機版響應式 (解決重疊的關鍵)
+           ========================================= */
+        @media (max-width: 768px) {
+            /* --- 1. 導覽列設定 --- */
+            .nav-links { display: none; } 
+            .menu-toggle { display: block; cursor: pointer; }
+            .bar { display: block; width: 25px; height: 3px; margin: 5px auto; background-color: white; transition: all 0.3s; }
+            .hero-content {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                margin: 0;
+                z-index: 100;
+            }
+            .hero-content h1 { font-size: 2.8rem; } /* 【修改點】手機版大標題字體大小 */
+            .mobile-break { display: block; } 
+            .scroll-track { 
+                gap: 40px; /* 【修改點】手機版跑馬燈圖片間距 */
+                padding: 0 20px;
+            }
+            .scene-card { 
+                width: 85vw; /* 【修改點】手機版卡片寬度 */
+            }
+            .card-date-tag, .connector { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="logo">
+            <span class="tcivs-text">TCIVS</span>
+            <span class="sub-text">無人機研究社</span>
+        </div>
+        
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <nav class="nav-links" id="nav-links">
+            <a href="#home">Home</a>
+            <a href="#gear">Gear</a>
+            <a href="#team">Team</a> 
+            <a href="#gallery">Gallery</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="hero-content">
+            <h1><span class="accent-red">無人機</span><br class="mobile-break"> 競速運動</h1>
+            <p>廢話。</p>
+        </div>
+
+        <div class="scroll-track" id="image-track">
+            
+            <div class="scene-card odd">
+                <div class="card-date-tag">2026/4/10</div>
+                <img src="https://lh3.googleusercontent.com/d/1woDVpZH9kO3h0bz6-C9L8wGrLfEeEdxF=s400" class="card-img" alt="Gallery 1">
+                <div class="card-content">
+                </div>
+            </div>
+
+            <div class="scene-card even">
+                <div class="card-date-tag">2026/4/11</div>
+                <img src="https://lh3.googleusercontent.com/d/1Yj4S44-PbjVzZInDtG53_ss2qK5FHiIS=s400" class="card-img" alt="Gallery 2">
+                <div class="card-content">
+                </div>
+            </div>
+
+            <div class="scene-card odd">
+                <div class="card-date-tag">2026/4/12</div>
+                <img src="https://lh3.googleusercontent.com/d/1HNoh7EphnHfiQJPcMOsOl81IBck-UHin=s400" class="card-img" alt="Gallery 3">
+                <div class="card-content">
+                </div>
+            </div>
+
+            <div class="scene-card even">
+                <div class="card-date-tag">2026/4/13</div>
+                <img src="https://lh3.googleusercontent.com/d/16J7mRjgETFr9PcvoTFE2dqZ2r3dK4Aak=s400" class="card-img" alt="Gallery 4">
+                <div class="card-content">
+                </div>
+            </div>
+
+            <div class="scene-card odd">
+                <div class="card-date-tag">2026/4/14</div>
+                <img src="https://lh3.googleusercontent.com/d/16jg8S3kahckdY9BlRGl3qg4AttA5MrU1=s400" class="card-img" alt="Gallery 5">
+                <div class="card-content">
+                </div>
+            </div>
+
+            <div class="scene-card even">
+                <div class="card-date-tag">2026/4/15</div>
+                <img src="https://lh3.googleusercontent.com/d/1JVvVGnb1QHUrxtOyzaKsq-KsEwNIoXH1=s400" class="card-img" alt="Gallery 6">
+                <div class="card-content">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="gear">
+        <div class="gear-info">
+            <div class="gear-header">
+                <h2 class="accent-blue">球型無人機</h2>
+                <p>內容。</p>
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-title">機架材質</div>
+                    <div class="tech-value">碳纖維</div>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-title">動力單元</div>
+                    <div class="tech-value">高性能無刷馬達</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team">
+        <h2>我們的 <span class="accent-blue">飛手陣容</span></h2>
+        <div class="team-slider">
+            <div class="pilot-card">
+                <img src="https://drive.google.com/thumbnail?id=1GKSO59rnz0su52QyutGu23FG97NzB69h&sz=w800" class="pilot-photo" alt="選手照">
+                <h3 class="member-label">選手 1</h3>
+                <p class="member-desc">自介</p>
+            </div>
+            <div class="pilot-card">
+                <img src="https://drive.google.com/thumbnail?id=1XcWVrZnG1YCjD-hRIFnS7AoQXyTDrbyI&sz=w800" class="pilot-photo" alt="選手照">
+                <h3 class="member-label">選手 2</h3>
+                <p class="member-desc">自介</p>
+            </div>
+            <div class="pilot-card">
+                <img src="https://drive.google.com/thumbnail?id=1CThrdIa3ObZ4YFPPjIQdJPPl31sPVLcD&sz=w800" class="pilot-photo" alt="選手照">
+                <h3 class="member-label">選手 3</h3>
+                <p class="member-desc">自介</p>
+            </div>
+            <div class="pilot-card">
+                <img src="https://drive.google.com/thumbnail?id=1WsLxFzL1yks4o3VkflHZZd2NXehLhdKa&sz=w800" class="pilot-photo" alt="選手照">
+                <h3 class="member-label">選手 4</h3>
+                <p class="member-desc">自介</p>
+            </div>
+            <div class="pilot-card">
+                <img src="https://drive.google.com/thumbnail?id=18IwH2-LYEUIyhqBHAc9GfxwpoN3sWkr7&sz=w800" class="pilot-photo" alt="選手照">
+                <h3 class="member-label">選手 5</h3>
+                <p class="member-desc">自介</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>沉浸式 <span class="accent-blue">影音</span></h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+            </div>
+            <div class="gallery-item">
+                <iframe src="https://www.youtube.com/embed/bGMqpRPpoas" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://www.instagram.com/tcivs.drc_2nd/" target="_blank">社團 IG</a>
+            <a href="https://www.youtube.com/@coconut._1009" target="_blank">世安 YT</a>
+            <a href="https://www.youtube.com/@_fishyu1009" target="_blank">世雨 YT</a>
+            <a href="#" target="_blank">FB</a>
+        </div>
+        <p>© 2026 TCIVS 無人機研究社. 版權所有.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- 1. 漢堡選單控制 ---
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.getElementById('nav-links');
+            const navItems = navLinks.querySelectorAll('a');
+
+            mobileMenu.addEventListener('click', function() {
+                mobileMenu.classList.toggle('is-active');
+                navLinks.classList.toggle('active');
+            });
+
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    mobileMenu.classList.remove('is-active');
+                    navLinks.classList.remove('active');
+                });
+            });
+
+
+            // --- 修改後的背景生成邏輯 ---
+            const track = document.getElementById('image-track');
+            if (track) {
+                // 補充缺少的 IMAGES 陣列，避免報錯
+                const IMAGES = [
+                  "https://lh3.googleusercontent.com/d/1Yj4S44-PbjVzZInDtG53_ss2qK5FHiIS=s400",
+                  "https://lh3.googleusercontent.com/d/1HNoh7EphnHfiQJPcMOsOl81IBck-UHin=s400",
+                  "https://lh3.googleusercontent.com/d/16J7mRjgETFr9PcvoTFE2dqZ2r3dK4Aak=s400",
+                  "https://lh3.googleusercontent.com/d/16jg8S3kahckdY9BlRGl3qg4AttA5MrU1=s400",
+                  "https://lh3.googleusercontent.com/d/1JVvVGnb1QHUrxtOyzaKsq-KsEwNIoXH1=s400",
+                  "https://lh3.googleusercontent.com/d/1woDVpZH9kO3h0bz6-C9L8wGrLfEeEdxF=s400"
+                ];
+                
+                const duplicatedImages = [...IMAGES, ...IMAGES];
+                const today = "2026/4/17"; // 你指定的日期格式
+
+                duplicatedImages.forEach((src, index) => {
+                    const isOdd = index % 2 === 0;
+                    const card = document.createElement('div');
+                    card.className = `scene-card ${isOdd ? 'odd' : 'even'}`;
+                    
+                    card.innerHTML = `
+                        <img src="${src}" class="card-img" alt="scene thumbnail" onerror="this.src='https://via.placeholder.com/450x300?text=Image+Missing'">
+                        <div class="connector">
+                            <div class="card-date-tag">${today}</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-time">TCIVS - DRONE RACING</div>
+                            <div class="card-title">GALLERY_${(index % IMAGES.length) + 1}</div>
+                        </div>
+                    `;
+                    track.appendChild(card);
+                });
+            }
+            
+            // --- 3. 飛手名單拖曳 ---
+            const slider = document.querySelector('.team-slider');
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            if (slider) {
+                slider.addEventListener('mousedown', (e) => {
+                    isDown = true;
+                    slider.style.cursor = 'grabbing'; 
+                    startX = e.pageX - slider.offsetLeft;
+                    scrollLeft = slider.scrollLeft;
+                });
+                slider.addEventListener('mouseleave', () => { isDown = false; slider.style.cursor = 'grab'; });
+                slider.addEventListener('mouseup', () => { isDown = false; slider.style.cursor = 'grab'; });
+                slider.addEventListener('mousemove', (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    const x = e.pageX - slider.offsetLeft;
+                    const walk = (x - startX) * 2;
+                    slider.scrollLeft = scrollLeft - walk;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

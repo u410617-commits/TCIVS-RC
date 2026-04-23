@@ -10,7 +10,7 @@
            1. 變數與基礎重置
            ========================================= */
         :root {
-            /* 【修改點】以下顏色代碼控制全站的重點色與背景色 */
+            /* 以下顏色代碼控制全站的重點色與背景色 */
             --primary-blue: #0050b3; 
             --primary-hover: #003a8c;
             --tcivs-red: #FF0000; 
@@ -20,7 +20,7 @@
             --header-bg: #1e1e1e; 
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-            --section-padding: 100px 10vw; /* 【修改點】控制各區塊的上下留白 */
+            --section-padding: 100px 10vw; /* 控制各區塊的上下留白 */
         }
 
         * {
@@ -56,10 +56,10 @@
         }
 
         .logo { display: flex; align-items: baseline; gap: 12px; }
-        .tcivs-text { font-size: 2rem; font-weight: 900; color: var(--tcivs-red); } /* 【修改點】Logo文字大小與粗細 */
+        .tcivs-text { font-size: 2rem; font-weight: 900; color: var(--tcivs-red); } /* Logo文字大小與粗細 */
         .sub-text { font-size: 1rem; color: #fff; }
 
-        .nav-links { display: flex; gap: 35px; } /* 【修改點】選單按鈕間距 */
+        .nav-links { display: flex; gap: 35px; } /* 選單按鈕間距 */
         .nav-links a {
             text-decoration: none;
             color: rgba(255, 255, 255, 0.8);
@@ -95,7 +95,7 @@
             pointer-events: none; /* 讓滑鼠穿透 */
             text-shadow: 0 4px 20px rgba(0,0,0,0.9);
         }
-        /* 【修改點】首頁大標題字體大小：clamp 可隨螢幕縮放 */
+        /* 首頁大標題字體大小：clamp 可隨螢幕縮放 */
         .hero-content h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; color: #fff; line-height: 1.2; }
         .hero-content p { font-size: 1.1rem; color: #fff; opacity: 0.9; margin-top: 10px; }
         .accent-red { color: var(--tcivs-red); }
@@ -104,9 +104,9 @@
         .scroll-track {
             display: flex; 
             align-items: center; 
-            gap: 120px; /* 【修改點】跑馬燈圖片間距 */
+            gap: 120px; /* 跑馬燈圖片間距 */
             padding: 0 50px;
-            animation: scroll-loop 40s linear infinite; /* 【修改點】40s 控制捲動速度，數字越小越快 */
+            animation: scroll-loop 40s linear infinite; /* 40s 控制捲動速度，數字越小越快 */
             width: max-content;
         }
 
@@ -120,18 +120,18 @@
            ========================================= */
         .scene-card {
             position: relative; 
-            width: clamp(260px, 35vw, 500px); /* 【修改點】卡片寬度 */
-            aspect-ratio: 3 / 2; /* 【修改點】強制 3:2 完美比例，可更改為你想的比例 */
+            width: clamp(260px, 35vw, 500px); /* 卡片寬度 */
+            aspect-ratio: 3 / 2; /* 】3:2 ，可更改為你想的比例 */
             background: #000; 
-            border-radius: 12px; /* 【修改點】卡片圓角 */
+            border-radius: 12px; /* 卡片圓角 */
             flex-shrink: 0; 
             overflow: visible; 
             box-shadow: var(--card-shadow);
         }
 
         /* 電腦版：圖片上下錯開 */
-        .scene-card.odd { transform: translateY(-100px); } /* 【修改點】奇數卡片向上位移量 */
-        .scene-card.even { transform: translateY(180px); }  /* 【修改點】偶數卡片向下位移量 */
+        .scene-card.odd { transform: translateY(-100px); } /* 奇數卡片向上位移量 */
+        .scene-card.even { transform: translateY(180px); }  /* 偶數卡片向下位移量 */
 
         /* 移除細線 */
         .center-line, .connector { display: none !important; }
@@ -154,7 +154,7 @@
             width: 100%; height: 100%; 
             object-fit: cover; 
             border-radius: 12px;
-            opacity: 0.95; /* 【修改點】圖片透明度 */
+            opacity: 0.95; /* 圖片透明度 */
         }
 
         .scene-card::before {
@@ -168,7 +168,7 @@
             z-index: 3; color: #fff; 
         }
         .card-time { font-size: 10px; color: #4db8ff; font-family: monospace; }
-        .card-title { font-size: 15px; font-weight: bold; } /* 【修改點】卡片標題字體大小 */
+        .card-title { font-size: 15px; font-weight: bold; } /* 卡片標題字體大小 */
 
         /* =========================================
            4. 其他區塊
@@ -206,14 +206,14 @@
         .pilot-photo { 
             width: 100%; 
             aspect-ratio: 1 / 1; 
-            border-radius: 20px; /* 【修改點】選手照片圓角 */
+            border-radius: 20px; /* 選手照片圓角 */
             object-fit: cover; 
             box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
             margin-bottom: 15px; 
             transition: transform var(--transition), box-shadow var(--transition); 
         }
         .pilot-card:hover .pilot-photo {
-            transform: scale(1.05); /* 【修改點】滑鼠經過時照片放大比例 */
+            transform: scale(1.05); /* 滑鼠經過時照片放大比例 */
             box-shadow: 0 8px 25px rgba(0,0,0,0.3);
         }
 
@@ -241,14 +241,14 @@
                 margin: 0;
                 z-index: 100;
             }
-            .hero-content h1 { font-size: 2.8rem; } /* 【修改點】手機版大標題字體大小 */
+            .hero-content h1 { font-size: 2.8rem; } /* 手機版大標題字體大小 */
             .mobile-break { display: block; } 
             .scroll-track { 
-                gap: 40px; /* 【修改點】手機版跑馬燈圖片間距 */
+                gap: 40px; /* 手機版跑馬燈圖片間距 */
                 padding: 0 20px;
             }
             .scene-card { 
-                width: 85vw; /* 【修改點】手機版卡片寬度 */
+                width: 85vw; /* 手機版卡片寬度 */
             }
             .card-date-tag, .connector { display: none !important; }
         }
@@ -427,7 +427,6 @@
             // --- 修改後的背景生成邏輯 ---
             const track = document.getElementById('image-track');
             if (track) {
-                // 補充缺少的 IMAGES 陣列，避免報錯
                 const IMAGES = [
                   "https://lh3.googleusercontent.com/d/1Yj4S44-PbjVzZInDtG53_ss2qK5FHiIS=s400",
                   "https://lh3.googleusercontent.com/d/1HNoh7EphnHfiQJPcMOsOl81IBck-UHin=s400",
